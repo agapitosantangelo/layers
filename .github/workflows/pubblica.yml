@@ -1,0 +1,45 @@
+# Pubblica il sito: codice da questo repository, dati dal repository privato layers-dati.
+name: Pubblica il sito
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  pubblica:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: sito
+      - name: Dati dal repository privato
+        uses: actions/checkout@v4
+        with:
+          repository: agapitosantangelo/layers-dati
+          ssh-key: ${{ secrets.DATI_KEY }}
+          path: dati
+      - name: Unisci codice e dati
+        run: |
+          mkdir -p pagina
+          rsync -a --exclude .git --exclude .github --exclude README.md --exclude LICENSE --exclude .gitignore sito/ pagina/
+          rsync -a dati/data/ pagina/data/
+          test -s pagina/data/italia.bin.gz && test -s pagina/data/meta.json && test -s pagina/data/comuni.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: pagina
+      - id: deploy
+        uses: actions/deploy-pages@v4

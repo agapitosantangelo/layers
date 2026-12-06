@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italia a strati — una colonna per ogni km²</title>
+<meta name="description" content="Italy as one column per km²: shape, people, mapped places, buildings, night light, air, and the land where nobody lives.">
+<meta name="author" content="Agapito Emanuele Santangelo">
+<link rel="canonical" href="https://agapitosantangelo.github.io/layers/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://agapitosantangelo.github.io/layers/">
+<meta property="og:title" content="Italia a strati — Italy in Layers">
+<meta property="og:description" content="L'Italia come 303.000 colonne da 1 km²: forma, persone, luoghi, edifici, luce, aria e il territorio dove non vive nessuno.">
+<meta property="og:image" content="https://agapitosantangelo.github.io/layers/anteprima.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f1ea'/%3E%3Crect x='5' y='17' width='6' height='10' fill='%231a3a6e'/%3E%3Crect x='13' y='7' width='6' height='20' fill='%231a3a6e'/%3E%3Crect x='21' y='13' width='6' height='14' fill='%231a3a6e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="scena" role="application" tabindex="0" aria-describedby="tasti"></canvas>
+<div id="mirino" aria-hidden="true"></div>
+<div id="etichette" aria-hidden="true"></div>
+
+<header id="testata">
+  <h1 id="titolo">Italia a strati<small id="sotto"></small></h1>
+  <p id="firma"></p>
+</header>
+
+<div id="strumenti">
+  <div class="ricerca">
+    <input id="cerca" type="search" role="combobox" aria-expanded="false" aria-controls="risultati" aria-autocomplete="list" autocomplete="off" spellcheck="false">
+    <ul id="risultati" role="listbox" hidden></ul>
+    <p id="esito" class="sr" role="status"></p>
+  </div>
+  <div id="lingue" role="group">
+    <button data-l="it" lang="it" aria-label="Italiano">IT</button><button data-l="en" lang="en" aria-label="English">EN</button><button data-l="es" lang="es" aria-label="Español">ES</button>
+  </div>
+  <button id="apriMetodo"></button>
+</div>
+<div id="confini" role="group" aria-labelledby="confiniT">
+  <span id="confiniT"></span><button data-c="reg"></button><button data-c="com"></button>
+</div>
+
+<section id="scheda" class="scheda" hidden></section>
+
+<!-- la finestra dei dati: in basso, per lasciare la mappa libera -->
+<aside id="pannello">
+  <div id="capitolo"></div>
+</aside>
+
+<div id="vista">
+  <button id="piu">+</button><button id="meno">−</button><button id="sx">↺</button><button id="dx">↻</button><button id="su">⤒</button><button id="giu">⤓</button><button id="intera">⤢</button>
+</div>
+<p id="aiuto"></p>
+<p id="tasti" class="sr"></p>
+<p id="stato" class="sr" role="status"></p>
+<div id="punta" hidden></div>
+<dialog id="metodo"></dialog>
+<div id="avviso" role="status">…</div>
+<noscript><p style="padding:2rem">Questa pagina richiede JavaScript. · This page needs JavaScript. · Esta página necesita JavaScript.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
