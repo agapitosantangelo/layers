@@ -1,13 +1,14 @@
-# Italia a strati — Italy in Layers
+# Italy in Layers (Italia a strati)
 
 Live: https://agapitosantangelo.github.io/layers/
 
-Italy as 303,000 columns of 1 km², one per cell of the Eurostat 2021 census grid, in seven layers:
-shape (elevation and land cover), people, mapped places, buildings, night light, air (PM2.5) and the
-land where nobody lives. Each layer has a concentration slider ("half of the residents live on 1.9% of
-the land") and a summary strip that doubles as navigation. Search any of the 7,904 municipalities (census
-2021 boundaries) for its official figures, or tap a column for the cell's values. Italian, English, Spanish.
-Links keep the layer and the municipality: `?s=luce&c=Campobasso&lang=en`.
+Italy drawn as 303,000 columns, one for each 1 km² cell of the Eurostat 2021 census grid, in seven
+layers: shape (elevation and land cover), people, mapped places, buildings, night light, air (PM2.5) and
+the land where nobody lives. A slider shows how concentrated each layer is: half of the residents live on
+1.9% of the land. The strip at the bottom gives one headline figure per layer and switches between them.
+You can search the 7,904 municipalities (2021 census boundaries) for their official figures, or tap a
+column to read the values of that cell. The page opens in English; `?lang=it` and `?lang=es` switch to
+Italian and Spanish. Links keep the layer and the municipality, for example `?s=luce&c=Campobasso`.
 
 Zero-dependency WebGL2 page (ES modules). This repository holds the code only: the data the map
 draws are kept in a private repository and joined to the code by the publishing workflow

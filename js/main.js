@@ -13,6 +13,9 @@ const DURATA_MS = 1600, BASE_KM = 6, DIST_PIENA = 1500, ALT_MIN = .08, MARGINE =
 const LARGHEZZA_STRETTA = 900;                            // sotto questa larghezza i comandi in alto coprono tutta la riga: la mappa deve starne sotto
 const ALTEZZA_PER_DETTAGLIO = '(min-height: 621px)';      // sugli schermi più bassi il dettaglio parte chiuso: resta la sintesi
 const ALFA_PIENA = 255, ATTESA_ANNUNCIO_MS = 500, MARGINE_PUNTA = 14, ZOOM_TASTO = .7, GIRO_TASTO = .35, INCLINA_TASTO = .12, DIST_COMUNE_MIN = 150, PASSO_GROSSO = 2;
+// nomi delle città nelle altre lingue (dove non c'è, resta l'italiano)
+const NOMI_CITTA = { en: { Torino: 'Turin', Milano: 'Milan', Venezia: 'Venice', Genova: 'Genoa', Firenze: 'Florence', Roma: 'Rome', Napoli: 'Naples' },
+  es: { Torino: 'Turín', Milano: 'Milán', Venezia: 'Venecia', Genova: 'Génova', Firenze: 'Florencia', Napoli: 'Nápoles' } };
 const CITTA = ['Torino', 'Milano', 'Venezia', 'Genova', 'Bologna', 'Firenze', 'Roma', 'Napoli', 'Bari', 'Palermo', 'Cagliari', 'Catania'];
 const LINEA = { giorno: '#16181d', notte: '#ffffff' }, ALONE = { giorno: '#f6f3ea', notte: '#05070c' };
 const FRECCE = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] };
@@ -256,7 +259,7 @@ async function avvia() {
     const id = d.nomi.indexOf(nome);
     let migliore = -1;
     for (let i = 0; i < d.n; i++) if (d.com[i] === id + 1 && (migliore < 0 || d.pop[i] > d.pop[migliore])) migliore = i;
-    return migliore < 0 ? null : { i: migliore, nodo: strato$.appendChild(el('span', { text: nome })) };
+    return migliore < 0 ? null : { i: migliore, nome, nodo: strato$.appendChild(el('span', { text: nome })) };
   }).filter(Boolean);
   function posa({ i, nodo }) {
     const [x, z] = xz(i), p = cam.schermo(x, altezza(i), z);
@@ -310,7 +313,7 @@ async function avvia() {
   function testi() {
     T = LINGUE[st.lingua]; f = formati(st.lingua); N = numeriOra(); Tc = classi(T, N); Tl = classiLuoghi(T, LUOGHI_CLASSI);
     const sotto = d.passo > 1 ? riempi(T.sottoGrossa, N) : T.sotto;
-    document.documentElement.lang = st.lingua; document.title = `${T.titolo} — ${sotto}`;
+    document.documentElement.lang = st.lingua; document.title = `${T.titolo}: ${sotto}`;
     document.querySelector('meta[name=description]').content = T.descr;
     $('titolo').firstChild.textContent = T.titolo; $('sotto').textContent = sotto;
     svuota($('firma')).append(T.di + ' ', el('a', { href: `https://agapitosantangelo.github.io/${st.lingua}/`, text: 'Agapito E. Santangelo' }));
@@ -320,6 +323,7 @@ async function avvia() {
     $('lingue').setAttribute('aria-label', T.lingua);
     for (const [id, k] of [['piu', 'zoomPiu'], ['meno', 'zoomMeno'], ['intera', 'reset'], ['sx', 'ruotaS'], ['dx', 'ruotaD'], ['su', 'inclinaSu'], ['giu', 'inclinaGiu']]) { $(id).title = T[k]; $(id).setAttribute('aria-label', T[k]); }
     document.querySelectorAll('#lingue button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === st.lingua)));
+    etichette.forEach(e => { e.nodo.textContent = NOMI_CITTA[st.lingua]?.[e.nome] || e.nome; });
     $('confiniT').textContent = T.confini;
     document.querySelectorAll('#confini button').forEach(b => { b.textContent = T.conf2[b.dataset.c]; b.title = b.dataset.c === 'com' ? T.comuniNota : ''; b.setAttribute('aria-pressed', String(st.confini[b.dataset.c])); });
     pannello(T, f, N, Tc);

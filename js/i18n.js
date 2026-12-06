@@ -46,11 +46,11 @@ const EN = {
   cap: {
     forma: ['The shape', '{mt} m', 'is the median elevation of the land', 'People live lower down: half of the residents live below {mp} m, on {tm} of the land. Above {qm} m lie {tmon} of the land and {pmon} of the residents.'],
     pop: ['The people', '{c}', 'of the land is enough for half of the residents', 'Each column is {col} of the {ac} census: the taller it is, the more people live there. {v} of the land has not a single resident.'],
-    luoghi: ['The places', '{c}', 'of the land holds half of the mapped places', 'Shops, bars and restaurants, offices, practices, places to stay: what digital maps have recorded (Overture Maps, {rl}) is even more concentrated than people. In {asl} of inhabited cells there is no mapped place: these are cells with few residents, home to {rsl} of the population in all. This is not a business register.'],
+    luoghi: ['The places', '{c}', 'of the land holds half of the mapped places', 'Shops, bars and restaurants, offices, practices, places to stay: what digital maps have recorded (Overture Maps, {rl}) is even more concentrated than people. In {asl} of inhabited cells there is no mapped place: these are cells with few residents, home to {rsl} of the population in all. Read it as a map of what has been recorded, not as a business register.'],
     vol: ['The buildings', '{c}', 'of the land carries half of the built volume', 'Homes, but also warehouses, ports and refineries. The large greenhouses of central and southern Italy, which satellites mistake for buildings, were removed where recognisable.'],
     luce: ['The light', '{c}', 'of the land emits half of the light at night', 'Light is more spread out than buildings, and buildings more than people. Roads, ports and industrial plants stay lit even where nobody lives, but they count for little: about {lv} of the light comes from there. The rest spreads around settlements.'],
     aria: ['The air', '{pm10}', 'of residents breathe on average more than {lue} µg/m³ of PM2.5', 'Towers are people, colour is air ({pa} mean). {lue} µg/m³ is the EU limit from 2030; {pm5f} above the {oms} recommended by the WHO.'],
-    vuoto: ['The void', '{v}', 'of the land, about {vk} km², has no residents', 'What is it like? It depends on what you look at first: the shape of the ground or what covers it. This describes the land, it does not explain the emptiness: {ab} of the land with a mean slope over {pr}% is inhabited.'],
+    vuoto: ['The void', '{v}', 'of the land, about {vk} km², has no residents', 'The classes depend on what you look at first: the shape of the ground or what covers it. They describe the land and do not explain why nobody lives there: {ab} of the land with a mean slope over {pr}% is inhabited.'],
   },
   pm5tutti: 'practically all residents live', pm5parte: '{pm5} of residents live', unKm: 'one km²',
   cursore: 'Show only the densest part', tutto: 'all',
@@ -157,6 +157,5 @@ export const classiLuoghi = (T, soglie) => [T.nessunLuogo, ...soglie.map((da, i)
 export function scegliLingua() {
   const p = new URLSearchParams(location.search).get('lang');
   if (p && Object.hasOwn(LINGUE, p)) return p;
-  const n = (navigator.language || 'en').slice(0, 2);
-  return Object.hasOwn(LINGUE, n) ? n : 'en';
+  return 'en';   // English unless the link asks for another language (?lang=it, ?lang=es)
 }
